@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Photography Business</title>
+    <link rel="stylesheet" href="photo.css">
+
+</head>
+
+<body>
+
+    <!-- NAV bar -->
+    <nav>
+        <h1>My Photography</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="bgimg">
+        <section id="home" class="hero" style="background-image: url(images/background.jpg);">
+        <h2>Professional Photography Services</h2>
+        <p>Wedding • Pre-Wedding • Social Events • Historical Photography</p>
+    </section>
+</div>
+    
+
+    <!-- GALLERY -->
+    <section id="gallery">
+            <h2>Our Work</h2>
+            <h3>Wedding Photography</h3>
+            <div class="gallery">
+                <img src="images/im.jpeg">
+                <img src="images/im10.jpg">
+                <img src="images/img11.jpg">
+                <img src="images/img12.jpg">
+                <img src="images/img13.jpg">
+                <img src="images/img14.jpg">
+                <img src="images/im2.jpeg">
+                <img src="images/im3.jpeg">
+            </div>
+
+            <h3>Pre-Wedding Shoots</h3>
+            <div class="gallery">
+                <img src="images/im5.jpeg">
+                <img src="images/pre1.webp">
+                <img src="images/pre2.webp">
+                <img src="images/pre3.webp">
+                <img src="images/pre4.webp">
+                <img src="images/pre5.webp">
+                <img src="images/im4.jpeg">
+                <img src="images/im7.jpeg">
+            </div>
+
+            <h3>Events & Social Photography</h3>
+            <div class="gallery">
+                <img src="images/g1.jpeg">
+                <img src="images/dsce.jpeg">
+                <img src="images/g2.jpeg">
+                <img src="images/img15.webp">
+                <img src="images/s1.jpg">
+                <img src="images/s2.jpg">
+                <img src="images/img16.jpg">
+                <img src="images/img17.jpg">
+                <img src="images/img19.jpg">
+
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+
+            <h2>About Us</h2>
+            <p>
+
+                My Photography is a professional photography business specializing in
+                weddings, pre-weddings, social events, and historical photography.
+            </p>
+            <p>
+                We focus on storytelling, real emotions, and timeless memories using
+                creative techniques and professional equipment.
+            </p>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <form id="bookingForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+                <textarea id="message" rows="5" placeholder="Tell us about your event" required></textarea>
+                <button type="submit">Send Inquiry</button>
+            </form>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-content">
+                <div>
+                    <h4>About</h4>
+                    <p>Professional photography services delivering quality and creativity.</p>
+                </div>
+
+                <div>
+                    <h4>Services</h4>
+                    <p>Wedding Photography</p>
+                    <p>Pre-Wedding Shoots</p>
+                    <p>Events & Social</p>
+                    <p>Historical Photography</p>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+
+                    <p>
+                        Email:
+                        <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCJlKnNxkQgNxJMGFNvDSpzNHjFlmfsgHjfXxqSGZwHVFVsWPdjCldmCSvgLPxCplklhWSNV">myphoto@gmail.com</a>
+                    </p>
+
+                    <p>
+                        Instagram:
+                        <a href="https://www.instagram.com/photographybangalore/?hl=en" target="_blank">
+                            photographybangalore
+
+                        </a>
+                    </p>
+
+                    <p>
+                        Location:
+                        <a href="https://www.google.com/maps/place/Dayananda+Sagar+College+of+Engineering/@12.9091635,77.5639802,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae156310100001:0x71be53da4480fbbe!8m2!3d12.9091583!4d77.5665551!16zL20vMGRsbWht?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+                            target="_blank">
+                            Dayananda Sagar College of Engineering, Bengaluru
+                        </a>
+                    </p>
+                </div>
+
+
+            </div>
+    </div>
+
+    <div class="copyright">
+        © 2025 My Photography | All Rights Reserved
+    </div>
+    </footer>
+
+
+
+    <script>
+        document.getElementById("bookingForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                message: document.getElementById("message").value
+            };
+
+            const response = await fetch("http://localhost:5000/api/bookings", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            alert(result.message);
+            this.reset();
+        });
+    </script>
+
+
+</body>
+
+</html>
